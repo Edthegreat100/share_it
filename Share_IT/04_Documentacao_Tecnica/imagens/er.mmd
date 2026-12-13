@@ -1,0 +1,87 @@
+erDiagram
+    utilizador ||--o{ dispositivo : "é dono de"
+    categoria ||--o{ dispositivo : agrupa
+    dispositivo ||--o{ fotografia : tem
+    dispositivo ||--o{ disponibilidade : tem
+    dispositivo ||--o{ dispcondicao : "histórico da condição"
+    condicao ||--o{ dispcondicao : ""
+    utilizador ||--o{ reserva : "aluga"
+    dispositivo ||--o{ reserva : "é reservado"
+    reserva ||--|{ reservaestado : "histórico do estado"
+    estado ||--o{ reservaestado : ""
+    utilizador ||--o{ rating : avalia
+    dispositivo ||--o{ rating : "é avaliado"
+    utilizador {
+        int uti_id PK
+        varchar uti_nome
+        varchar uti_email UK
+        varchar uti_palavra_passe_hash
+        varchar uti_localizacao_aproximada
+    }
+    categoria {
+        int cat_id PK
+        varchar cat_nome
+    }
+    dispositivo {
+        int dis_id PK
+        varchar dis_marca
+        varchar dis_modelo
+        varchar dis_descricao
+        decimal dis_preco_dia
+        varchar dis_localizacao_aproximada
+        varchar dis_morada_levantamento
+        int dis_uti_id FK
+        int dis_cat_id FK
+    }
+    condicao {
+        int con_id PK
+        varchar con_nome
+    }
+    dispcondicao {
+        int dco_id PK
+        date dco_data
+        int dco_dis_id FK
+        int dco_con_id FK
+    }
+    fotografia {
+        int fot_id PK
+        varchar fot_url
+        int fot_ordem
+        int fot_dis_id FK
+    }
+    disponibilidade {
+        int dsp_id PK
+        date dsp_data_inicio
+        date dsp_data_fim
+        int dsp_dis_id FK
+    }
+    reserva {
+        int res_id PK
+        decimal res_preco_total
+        date res_data_inicio
+        date res_data_fim
+        varchar res_token_levantamento UK
+        varchar res_token_devolucao UK
+        varchar res_estado_ao_levantar
+        varchar res_estado_ao_devolver
+        int res_uti_id FK
+        int res_dis_id FK
+    }
+    estado {
+        int est_id PK
+        varchar est_nome
+    }
+    reservaestado {
+        int ree_id PK
+        datetime ree_datahora
+        int ree_res_id FK
+        int ree_est_id FK
+    }
+    rating {
+        int rat_id PK
+        int rat_valor
+        varchar rat_comentario
+        date rat_data
+        int rat_uti_id FK
+        int rat_dis_id FK
+    }

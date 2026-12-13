@@ -1,0 +1,92 @@
+classDiagram
+    direction LR
+    class Utilizador {
+        +int id
+        +String nome
+        +String email
+        -String palavraPasseHash
+        +String localizacaoAproximada
+        +publicarDispositivo()
+        +pedirReserva()
+        +avaliar(dispositivo, nota)
+        +reporPalavraPasse(codigo)
+        +apagarConta()
+    }
+    class Categoria {
+        +int id
+        +String nome
+    }
+    class Dispositivo {
+        +int id
+        +String marca
+        +String modelo
+        +String descricao
+        +double precoDia
+        +String localizacaoAproximada
+        -String moradaLevantamento
+        +condicaoAtual() Condicao
+        +estaLivre(inicio, fim) bool
+        +precoPara(dias) double
+        +mediaAvaliacoes() double
+    }
+    class Condicao {
+        +int id
+        +String nome
+    }
+    class DispCondicao {
+        +int id
+        +Date data
+    }
+    class Fotografia {
+        +int id
+        +String url
+        +int ordem
+    }
+    class Disponibilidade {
+        +int id
+        +Date dataInicio
+        +Date dataFim
+        +cobre(dia) bool
+    }
+    class Reserva {
+        +int id
+        +double precoTotal
+        +Date dataInicio
+        +Date dataFim
+        -String tokenLevantamento
+        -String tokenDevolucao
+        +String estadoAoLevantar
+        +String estadoAoDevolver
+        +estadoAtual() Estado
+        +aceitar()
+        +recusar()
+        +cancelar()
+        +confirmarEntrega(codigo)
+        +confirmarDevolucao(codigo)
+    }
+    class Estado {
+        +int id
+        +String nome
+    }
+    class ReservaEstado {
+        +int id
+        +DateTime dataHora
+    }
+    class Rating {
+        +int id
+        +int valor
+        +String comentario
+        +Date data
+    }
+    Utilizador "1" --> "0..*" Dispositivo : é dono de
+    Utilizador "1" --> "0..*" Reserva : aluga
+    Utilizador "1" --> "0..*" Rating : escreve
+    Categoria "1" --> "0..*" Dispositivo : agrupa
+    Dispositivo "1" *-- "0..*" Fotografia : tem
+    Dispositivo "1" *-- "0..*" Disponibilidade : tem
+    Dispositivo "1" *-- "1..*" DispCondicao : histórico
+    DispCondicao "0..*" --> "1" Condicao
+    Dispositivo "1" --> "0..*" Reserva : é reservado em
+    Dispositivo "1" --> "0..*" Rating : recebe
+    Reserva "1" *-- "1..*" ReservaEstado : histórico
+    ReservaEstado "0..*" --> "1" Estado

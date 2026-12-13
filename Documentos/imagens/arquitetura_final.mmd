@@ -1,0 +1,22 @@
+flowchart TB
+  subgraph APP["App Flutter (Android / iOS) — MVC"]
+    direction LR
+    V["View<br/>screens/ · widgets/"] --> C["Controllers<br/>Auth · Device · Reservation<br/>Favorites · Draft · Settings · Location"]
+    C --> M["Model<br/>DeviceListing · Reservation<br/>UserProfile · DeviceDraft"]
+    C --> D["Dados<br/>ApiClient · LocalDatabase (SQLite)<br/>PreferencesStore · LocationService"]
+  end
+  subgraph API["API REST — Node.js + Express — MVC"]
+    direction LR
+    R["Rotas<br/>/api/auth · /api/categorias<br/>/api/dispositivos · /api/reservas"] --> MW["Middleware<br/>JWT · erros"]
+    MW --> CT["Controllers<br/>validam e aplicam regras"]
+    CT --> S["Services<br/>catálogo · fotografias<br/>palavras-passe · recuperação"]
+    CT --> MD["Models<br/>consultas SQL"]
+    CT --> VW["Views<br/>formato JSON"]
+  end
+  subgraph DB["MySQL — base share_it (11 tabelas)"]
+    direction LR
+    T1["utilizador · categoria · dispositivo · fotografia · disponibilidade"]
+    T2["condicao · dispcondicao · reserva · estado · reservaestado · rating"]
+  end
+  APP -- "HTTP · JSON · token JWT" --> API
+  API -- "SQL" --> DB

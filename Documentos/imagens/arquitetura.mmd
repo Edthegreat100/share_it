@@ -1,0 +1,17 @@
+flowchart LR
+    subgraph APP["App Flutter (Android / iOS) — MVC"]
+        V["View<br/>screens/ · widgets/"] --> C["Controller<br/>Auth · Device · Reservation"]
+        C --> M["Model<br/>DeviceListing · Reservation · UserProfile"]
+        C --> D["ApiClient<br/>pedidos HTTP + token"]
+    end
+    subgraph API["API REST — Node.js + Express — MVC"]
+        R["Rotas<br/>/api/auth · /api/dispositivos · /api/reservas"] --> AUTH["Middleware<br/>login JWT"]
+        AUTH --> CT["Controllers<br/>validam e aplicam as regras"]
+        CT --> MD["Models<br/>consultas SQL"]
+        CT --> VW["Views<br/>formato JSON"]
+    end
+    subgraph BD["MySQL — base share_it"]
+        T["utilizador · categoria · dispositivo<br/>fotografia · disponibilidade · reserva"]
+    end
+    D -- "HTTP · JSON · token JWT" --> R
+    MD -- "SQL" --> T
